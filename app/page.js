@@ -1,20 +1,50 @@
 import Link from "next/link";
-
-export default function Home() {
+import { exigirLoginNaPagina } from "@/lib/auth";
+import { listarProdutos } from "@/lib/services/produtos";
+import { resumoDeVendas } from "@/lib/services/vendas";
+import { quantidade, reais } from "@/lib/formato";
+ 
+export default async function Inicio() {
+  // exigirLoginNaPagina confere o login e chama connection() (página gerada a cada acesso)
+  const usuario = await exigirLoginNaPagina();
+  const resumo = resumoDeVendas();
+  const baixos = listarProdutos({ soBaixo: true });
+ 
   return (
-    <main>
-      <h1>PANC</h1>
-      <p>Sistema de gestÃ£o de produtos, vendas e usuÃ¡rios.</p>
-
-      <nav>
-        <Link href="/produtos">Produtos</Link>
-        {" | "}
-        <Link href="/vendas">Vendas</Link>
-        {" | "}
-        <Link href="/usuarios">UsuÃ¡rios</Link>
-        {" | "}
-        <Link href="/login">Entrar</Link>
-      </nav>
-    </main>
+    <div>
+      <div className="barra">
+        <h1>Olá, {usuario.nome}!</h1>
+        <Link href="/vendas/nova" className="botao">+ Nova venda</Link>
+      </div>
+ 
+      <div className="cartoes">
+        <div className="cartao">
+          <strong>{reais(resumo.hoje.total)}</strong> em {resumo.hoje.quantidade} venda(s) hoje
+        </div>
+        <div className="cartao">
+          <strong>{reais(resumo.mes.total)}</strong> em {resumo.mes.quantidade} venda(s) no mês
+        </div>
+        <Link href="/produtos?baixo=1" className="cartao">
+          <strong>{baixos.length}</strong> produto(s) com estoque baixo
+        </Link>
+      </div>
+ 
+      {baixos.length > 0 && (
+        <p className="alerta">
+          Repor: {baixos.map((p) => `${p.nome} (${quantidade(p.estoque, p.unidade)})`).join(", ")}
+        </p>
+      )}
+ 
+      <h2>Mais vendidos</h2>
+      {resumo.maisVendidos.length === 0 ? (
+        <p>Nenhuma venda registrada.</p>
+      ) : (
+        <ol>
+          {resumo.maisVendidos.map((p) => (
+            <li key={p.nome}>{p.nome}: {quantidade(p.quantidade, p.unidade)}</li>
+          ))}
+        </ol>
+      )}
+    </div>
   );
 }
