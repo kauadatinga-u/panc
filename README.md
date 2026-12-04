@@ -21,24 +21,14 @@ feito com Next.js e SQLite para a disciplina de Programação 4.
 ## Rotas da API
 
 ENDPOINTS DA API: 
----------------------------------------------------------------------------------------------------------------------------
-| Método | URL | Ação                                                                                                      
----------------------------------------------------------------------------------------------------------------------------
-POST   | /api/auth/login | Login (e-mail e senha)                                                                          |
-----------------------------------------------------------------------------------------------------------------------------                                                     
-POST   |               /api/auth/logout	|             Logout                                                               |
-----------------------------------------------------------------------------------------------------------------------------
-GET	   |         /api/produtos?busca=&baixo=1	|     Lista produtos (logado)                                              |
-----------------------------------------------------------------------------------------------------------------------------
-POST   |	                 /api/produtos	         |    Cadastra produto (admin)                                         |
-----------------------------------------------------------------------------------------------------------------------------
-GET / PUT / DELETE  |	/api/produtos/:id	      |   Busca (logado) / atualiza e exclui (admin)                           |
-----------------------------------------------------------------------------------------------------------------------------
-GET / POST	       |     /api/vendas	              |   Histórico / registra venda e baixa estoque (logado)              |
-----------------------------------------------------------------------------------------------------------------------------
-GET	              |      /api/vendas/:id	         |    Detalhes da venda com itens (logado)                             |
-----------------------------------------------------------------------------------------------------------------------------
-GET / POST	      |      /api/usuarios	        |     Lista / cadastra usuários (admin)                                    |
----------------------------------------------------------------------------------------------------------------------------
-DELETE	          |      /api/usuarios/:id	    |     Exclui usuário (admin)                                               |
----------------------------------------------------------------------------------------------------------------------------
+| Metodo             | URL                          | Ação                                                 |
+|--------------------|------------------------------|------------------------------------------------------|
+| POST               | /api/auth/login              | login (email e senha)                                |
+| POST               | /api/auth/logout             | logout                                               |
+| GET                | /api/produtos?busca=&baixo=1 | lista produtos (logado)                              |
+| POST               | /api/produtos                | cadastra produto (admin)                             |
+| GET / PUT / DELETE | /api/produtos/:id            | busca (log) / atualiza e exclui (admin)              |
+| GET / POST         | /api/vendas                  | histórico / registra venda e baixa estoque (logado)  |
+| GET                | /api/vendas                  | detalhes de venda com itens (logado)                 |
+| GET / POST         | /api/usuarios                | lista / cadastra usuarios (apenas admin, um por vez) |
+| DELETE             | /api/usuarios/:id            | exclui o usuario (apenas admin)                      |
