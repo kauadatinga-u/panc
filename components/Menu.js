@@ -9,7 +9,7 @@ export default async function Menu() {
   return (
     <header className="menu">
       <nav>
-        <Link href="/" className="marca">🌿 PANC</Link>
+        <Link href="/" className="marca">🌿 PANCada</Link>
         {usuario && (
           <>
             <Link href="/vendas/nova">Nova venda</Link>
