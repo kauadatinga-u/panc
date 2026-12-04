@@ -1,0 +1,24 @@
+// TODO: consultar, atualizar e excluir uma venda pelo id.
+export async function GET(_request, { params }) {
+  const { id } = await params;
+  return Response.json(
+    { id, erro: "Consulta de venda ainda nÃ£o implementada." },
+    { status: 501 },
+  );
+}
+
+export async function PUT(_request, { params }) {
+  const { id } = await params;
+  return Response.json(
+    { id, erro: "AtualizaÃ§Ã£o de venda ainda nÃ£o implementada." },
+    { status: 501 },
+  );
+}
+
+export async function DELETE(_request, { params }) {
+  const { id } = await params;
+  return Response.json(
+    { id, erro: "ExclusÃ£o de venda ainda nÃ£o implementada." },
+    { status: 501 },
+  );
+}

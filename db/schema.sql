@@ -1,0 +1,2 @@
+-- Estrutura do banco SQLite do sistema PANC.
+-- TODO: criar as tabelas usuarios, produtos, vendas e venda_itens.
