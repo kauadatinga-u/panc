@@ -1,14 +1,27 @@
-// TODO: listar e criar usuÃ¡rios.
-export async function GET() {
-  return Response.json(
-    { erro: "Listagem de usuÃ¡rios ainda nÃ£o implementada." },
-    { status: 501 },
-  );
+import { connection } from "next/server";
+import { lerCorpo, respostaDeErro } from "@/lib/api";
+import { usuarioSchema } from "@/lib/validacao";
+import { criarUsuario, listarUsuarios } from "@/lib/services/usuarios";
+import { exigirUsuario } from "@/lib/auth";
+ 
+// GET /api/usuarios  (somente admin)
+export async function GET(request) {
+  await connection(); // sempre buscar dados novos no banco
+  try {
+    await exigirUsuario("admin");
+    return Response.json(listarUsuarios());
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }
-
-export async function POST() {
-  return Response.json(
-    { erro: "Cadastro de usuÃ¡rio ainda nÃ£o implementado." },
-    { status: 501 },
-  );
+ 
+// POST /api/usuarios  (somente admin)
+export async function POST(request) {
+  try {
+    await exigirUsuario("admin");
+    const dados = await lerCorpo(request, usuarioSchema);
+    return Response.json(criarUsuario(dados), { status: 201 });
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }

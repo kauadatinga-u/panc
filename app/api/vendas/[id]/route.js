@@ -1,24 +1,16 @@
-// TODO: consultar, atualizar e excluir uma venda pelo id.
-export async function GET(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "Consulta de venda ainda nÃ£o implementada." },
-    { status: 501 },
-  );
-}
-
-export async function PUT(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "AtualizaÃ§Ã£o de venda ainda nÃ£o implementada." },
-    { status: 501 },
-  );
-}
-
-export async function DELETE(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "ExclusÃ£o de venda ainda nÃ£o implementada." },
-    { status: 501 },
-  );
+import { connection } from "next/server";
+import { lerId, respostaDeErro } from "@/lib/api";
+import { buscarVenda } from "@/lib/services/vendas";
+import { exigirUsuario } from "@/lib/auth";
+ 
+// GET /api/vendas/1  (usuário logado)
+export async function GET(request, { params }) {
+  await connection();
+  try {
+    await exigirUsuario();
+    const id = await lerId(params);
+    return Response.json(buscarVenda(id));
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }

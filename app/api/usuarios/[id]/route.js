@@ -1,24 +1,15 @@
-// TODO: consultar, atualizar e excluir um usuÃ¡rio pelo id.
-export async function GET(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "Consulta de usuÃ¡rio ainda nÃ£o implementada." },
-    { status: 501 },
-  );
-}
-
-export async function PUT(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "AtualizaÃ§Ã£o de usuÃ¡rio ainda nÃ£o implementada." },
-    { status: 501 },
-  );
-}
-
-export async function DELETE(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "ExclusÃ£o de usuÃ¡rio ainda nÃ£o implementada." },
-    { status: 501 },
-  );
+import { lerId, respostaDeErro } from "@/lib/api";
+import { excluirUsuario } from "@/lib/services/usuarios";
+import { exigirUsuario } from "@/lib/auth";
+ 
+// DELETE /api/usuarios/1  (somente admin)
+export async function DELETE(request, { params }) {
+  try {
+    const admin = await exigirUsuario("admin");
+    const id = await lerId(params);
+    excluirUsuario(id, admin);
+    return new Response(null, { status: 204 });
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }

@@ -1,24 +1,41 @@
-// TODO: consultar, atualizar e excluir um produto pelo id.
-export async function GET(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "Consulta de produto ainda nÃ£o implementada." },
-    { status: 501 },
-  );
+import { connection } from "next/server";
+import { lerCorpo, lerId, respostaDeErro } from "@/lib/api";
+import { produtoSchema } from "@/lib/validacao";
+import { atualizarProduto, buscarProduto, excluirProduto } from "@/lib/services/produtos";
+import { exigirUsuario } from "@/lib/auth";
+ 
+// GET /api/produtos/1  (usuário logado)
+export async function GET(request, { params }) {
+  await connection();
+  try {
+    await exigirUsuario();
+    const id = await lerId(params);
+    return Response.json(buscarProduto(id));
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }
-
-export async function PUT(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "AtualizaÃ§Ã£o de produto ainda nÃ£o implementada." },
-    { status: 501 },
-  );
+ 
+// PUT /api/produtos/1  (somente admin)
+export async function PUT(request, { params }) {
+  try {
+    await exigirUsuario("admin");
+    const id = await lerId(params);
+    const dados = await lerCorpo(request, produtoSchema);
+    return Response.json(atualizarProduto(id, dados));
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }
-
-export async function DELETE(_request, { params }) {
-  const { id } = await params;
-  return Response.json(
-    { id, erro: "ExclusÃ£o de produto ainda nÃ£o implementada." },
-    { status: 501 },
-  );
+ 
+// DELETE /api/produtos/1  (somente admin)
+export async function DELETE(request, { params }) {
+  try {
+    await exigirUsuario("admin");
+    const id = await lerId(params);
+    excluirProduto(id);
+    return new Response(null, { status: 204 });
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }
