@@ -1,11 +1,11 @@
 import Link from "next/link";
-
-export default function NotFound() {
+ 
+export default function NaoEncontrada() {
   return (
-    <main>
-      <h1>PÃ¡gina nÃ£o encontrada</h1>
-      <p>O recurso solicitado nÃ£o existe.</p>
-      <Link href="/">Voltar ao inÃ­cio</Link>
-    </main>
+    <div>
+      <h1>Página não encontrada</h1>
+      <p>O endereço acessado não existe ou o registro foi excluído.</p>
+      <Link href="/">Voltar para o início</Link>
+    </div>
   );
 }

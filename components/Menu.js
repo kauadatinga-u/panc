@@ -1,16 +1,26 @@
 import Link from "next/link";
-
-// TODO: exibir a navegaÃ§Ã£o e o usuÃ¡rio autenticado.
-export default function Menu() {
+import { usuarioAtual } from "@/lib/auth";
+import BotaoSair from "@/components/BotaoSair";
+ 
+// Server Component: lê o cookie da sessão para saber quem está logado
+export default async function Menu() {
+  const usuario = await usuarioAtual();
+ 
   return (
-    <nav>
-      <Link href="/">InÃ­cio</Link>
-      {" | "}
-      <Link href="/produtos">Produtos</Link>
-      {" | "}
-      <Link href="/vendas">Vendas</Link>
-      {" | "}
-      <Link href="/usuarios">UsuÃ¡rios</Link>
-    </nav>
+    <header className="menu">
+      <nav>
+        <Link href="/" className="marca">🌿 PANC</Link>
+        {usuario && (
+          <>
+            <Link href="/vendas/nova">Nova venda</Link>
+            <Link href="/vendas">Vendas</Link>
+            <Link href="/produtos">Estoque</Link>
+            {usuario.tipo === "admin" && <Link href="/usuarios">Usuários</Link>}
+            <span className="usuario">{usuario.nome}</span>
+            <BotaoSair />
+          </>
+        )}
+      </nav>
+    </header>
   );
 }

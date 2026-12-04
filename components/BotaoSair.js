@@ -1,4 +1,18 @@
-// TODO: encerrar a sessÃ£o e redirecionar para /login.
+"use client";
+ 
+import { useRouter } from "next/navigation";
+import { chamarApi } from "@/lib/cliente";
+ 
 export default function BotaoSair() {
-  return <button type="button">Sair</button>;
+  const router = useRouter();
+ 
+  async function sair() {
+    await chamarApi("/api/auth/logout", "POST");
+    router.push("/login");
+    router.refresh(); // atualiza o menu (que mostra o usuário logado)
+  }
+ 
+  return (
+    <button onClick={sair} className="botao-secundario">Sair</button>
+  );
 }

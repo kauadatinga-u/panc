@@ -1,13 +1,12 @@
 "use client";
-
-export default function Error({ error, retry }) {
+ 
+// Exibido quando acontece um erro inesperado em alguma página
+export default function Erro({ reset }) {
   return (
-    <main>
+    <div>
       <h1>Algo deu errado</h1>
-      <p>{error?.message ?? "Ocorreu um erro inesperado."}</p>
-      <button type="button" onClick={() => retry()}>
-        Tentar novamente
-      </button>
-    </main>
+      <p className="alerta">Não foi possível carregar esta página.</p>
+      <button onClick={() => reset()}>Tentar novamente</button>
+    </div>
   );
 }

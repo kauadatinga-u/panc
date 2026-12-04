@@ -1,28 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import Menu from "@/components/Menu";
+import { Suspense } from "react";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+import Menu from "@/components/Menu";
+ 
 export const metadata = {
-  title: "PANC",
-  description: "Sistema de gestÃ£o de produtos, vendas e usuÃ¡rios.",
+  title: "PANC – Estoque e Vendas",
+  description: "Controle de estoque e vendas de uma loja-restaurante de PANCs",
 };
-
+ 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="pt-BR">
       <body>
-        <Menu />
-        {children}
+        {/* O menu depende do usuário logado; enquanto carrega, mostra a barra vazia */}
+        <Suspense fallback={<header className="menu" />}>
+          <Menu />
+        </Suspense>
+        <main className="container">{children}</main>
       </body>
     </html>
   );
