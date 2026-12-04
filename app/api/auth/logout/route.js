@@ -1,7 +1,12 @@
-// TODO: encerrar a sessÃ£o e remover o cookie de autenticaÃ§Ã£o.
-export async function POST() {
-  return Response.json(
-    { erro: "Logout ainda nÃ£o implementado." },
-    { status: 501 },
-  );
+import { respostaDeErro } from "@/lib/api";
+import { sair } from "@/lib/auth";
+ 
+// POST /api/auth/logout
+export async function POST(request) {
+  try {
+    await sair();
+    return new Response(null, { status: 204 });
+  } catch (erro) {
+    return respostaDeErro(erro, request);
+  }
 }
