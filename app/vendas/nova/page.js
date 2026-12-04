@@ -1,8 +1,15 @@
-export default function NovaVendaPage() {
+import { exigirLoginNaPagina } from "@/lib/auth";
+import { listarProdutos } from "@/lib/services/produtos";
+import NovaVendaForm from "@/components/NovaVendaForm";
+ 
+export default async function NovaVenda() {
+  await exigirLoginNaPagina();
+  const produtos = listarProdutos();
+ 
   return (
-    <main>
+    <div>
       <h1>Nova venda</h1>
-      <p>Cadastro de venda (implementaÃ§Ã£o pendente).</p>
-    </main>
+      <NovaVendaForm produtos={produtos} />
+    </div>
   );
 }
